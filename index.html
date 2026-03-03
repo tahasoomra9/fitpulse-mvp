@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPulse MVP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: rgb(0, 0, 0);
+            --foreground: rgb(255, 255, 255);
+            --card: rgba(20, 20, 20, 0.4);
+            --card-foreground: rgb(255, 255, 255);
+            --popover: rgba(18, 18, 18, 0.95);
+            --popover-foreground: rgb(255, 255, 255);
+            --primary: rgb(255, 255, 255);
+            --primary-foreground: rgb(0, 0, 0);
+            --secondary: rgba(34, 34, 34, 0.4);
+            --secondary-foreground: rgb(255, 255, 255);
+            --muted: rgba(29, 29, 29, 0.5);
+            --muted-foreground: rgb(164, 164, 164);
+            --accent: rgba(51, 51, 51, 0.4);
+            --accent-foreground: rgb(255, 255, 255);
+            --destructive: rgb(255, 91, 91);
+            --destructive-foreground: rgb(0, 0, 0);
+            --border: rgba(255, 255, 255, 0.08);
+            --input: rgba(51, 51, 51, 0.5);
+            --ring: rgb(164, 164, 164);
+            --chart-1: rgb(255, 174, 4);
+            --chart-2: rgb(38, 113, 244);
+            --chart-3: rgb(116, 116, 116);
+            --sidebar: rgba(10, 10, 10, 0.6);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            margin: 0;
+        }
+
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+        }
+
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: 'var(--background)',
+              foreground: 'var(--foreground)',
+              card: 'var(--card)',
+              'card-foreground': 'var(--card-foreground)',
+              primary: 'var(--primary)',
+              'primary-foreground': 'var(--primary-foreground)',
+              secondary: 'var(--secondary)',
+              'secondary-foreground': 'var(--secondary-foreground)',
+              muted: 'var(--muted)',
+              'muted-foreground': 'var(--muted-foreground)',
+              accent: 'var(--accent)',
+              'accent-foreground': 'var(--accent-foreground)',
+              border: 'var(--border)',
+              sidebar: 'var(--sidebar)',
+              'sidebar-foreground': 'var(--sidebar-foreground)',
+              chart1: 'var(--chart-1)',
+              chart2: 'var(--chart-2)',
+            }
+          }
+        }
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="min-h-screen">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

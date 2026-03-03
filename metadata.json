@@ -1,0 +1,5 @@
+{
+  "name": "FitPulse MVP",
+  "description": "A lean, high-performance fitness dashboard with workout logging, sleep tracking, BMI calculation, calorie monitoring, and AI-powered meal planning.",
+  "requestFramePermissions": []
+}
